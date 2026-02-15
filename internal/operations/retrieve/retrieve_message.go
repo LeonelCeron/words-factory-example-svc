@@ -16,6 +16,10 @@ type Service struct {
 	provider speech.Provider
 }
 
+func NewService(logger *slog.Logger, provider speech.Provider) *Service {
+	return &Service{logger: logger, provider: provider}
+}
+
 func (s Service) Retrieve(ctx context.Context, speech SpeechRequest) (Message, error) {
 
 	method, err := s.provider.Get(speech.Message)
