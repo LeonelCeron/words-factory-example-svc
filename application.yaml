@@ -8,5 +8,7 @@ app:
 owner: "LeCeDev"
 endpoints:
   action_endpoint: "/endpoint"
-speech-regex:
+speech_regex:
   wordsQuantity: [.!?]+
+speech_method:
+  wordsQuantity: "words"
