@@ -6,17 +6,7 @@ app:
     writeTimeout: 15
     idleTimeout: 60
 owner: "LeCeDev"
-database:
-  driverName: "mysql"
-  host: "localhost"
-  port: 3306
-  user: "root"
-  password: ""
-  name: "payments_with_factory"
 endpoints:
   action_endpoint: "/endpoint"
-payment_methods:
-  cash: "cash"
-  credit_card: "credit_card"
-  paypal: "paypal"
-  crypto: "crypto"
+speech-regex:
+  wordsQuantity: [.!?]+
