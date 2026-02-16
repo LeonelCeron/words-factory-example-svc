@@ -7,8 +7,8 @@ app:
     idleTimeout: 60
 owner: "LeCeDev"
 endpoints:
-  action_endpoint: "/endpoint"
+  action_endpoint: "/result"
 speech_regex:
-  wordsQuantity: [.!?]+
-speech_method:
-  wordsQuantity: "words"
+  wordsQuantity: "\\b[\\p{L}]+\\b"
+speech_options:
+  wordsQuantity: words
