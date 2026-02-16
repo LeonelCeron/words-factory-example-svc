@@ -12,3 +12,4 @@ speech_regex:
   wordsQuantity: "\\b[\\p{L}]+\\b"
 speech_options:
   wordsQuantity: words
+  sentencesQuantity: sentences

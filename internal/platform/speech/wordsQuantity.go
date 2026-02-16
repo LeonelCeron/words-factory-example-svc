@@ -6,19 +6,15 @@ import (
 )
 
 type WordsQuantity struct {
-	re *regexp.Regexp
 }
 
-func NewWordsQuantity(pattern string) (*WordsQuantity, error) {
-	re, err := regexp.Compile(pattern)
-	if err != nil {
-		return nil, err
-	}
-	return &WordsQuantity{re: re}, nil
+func NewWordsQuantity() *WordsQuantity {
+	return &WordsQuantity{}
 }
 
 func (w *WordsQuantity) Execute(ctx context.Context, message string) (response int, err error) {
-	matches := w.re.FindAllString(message, -1)
+	re := regexp.MustCompile(`\b[\p{L}]+\b`)
+	matches := re.FindAllString(message, -1)
 	response = len(matches)
 
 	return response, nil

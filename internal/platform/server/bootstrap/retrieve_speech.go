@@ -10,10 +10,13 @@ import (
 )
 
 func NewRetrieveSpeech(config *viper.Viper, logger *slog.Logger) http.Handler {
-	// Build factory -  Provider
-	wordsQuantity, _ := speech.NewWordsQuantity(config.GetString("speech_regex.wordsQuantity"))
+	// Build factory - Provider
+	wordsQuantity := speech.NewWordsQuantity()
+	sentencesQuantity := speech.NewSentencesQuantity()
+
 	paymentMap := map[string]speech.Processor{
-		config.GetString("speech_options.wordsQuantity"): wordsQuantity,
+		config.GetString("speech_options.wordsQuantity"):     wordsQuantity,
+		config.GetString("speech_options.sentencesQuantity"): sentencesQuantity,
 	}
 
 	provider := speech.NewFactory(paymentMap)
